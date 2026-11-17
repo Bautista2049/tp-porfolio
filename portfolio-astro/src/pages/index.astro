@@ -1,0 +1,235 @@
+---
+import '../styles/global.css';
+
+const interests = ['Geopolítica', 'Tecnología', 'Historia'];
+const goals = [
+  'Trabajar de algo que me apasione',
+  'Viajar a diversos lugares',
+  'Aprender algun otro idioma.',
+  'Trabajar en la industria armamentística'
+];
+const traits = [
+  'Soy sumamente determinado',
+  'Cuando algo me apasiona doy todo de mi',
+  'Aprendo rápido'
+];
+const projects = [
+  {
+    number: '01',
+    title: 'Perrubi',
+    description: 'App para pedir paseadores de perros al estilo Uber, con una versión para paseadores.',
+    role: 'Frontend',
+    year: '2026',
+    tools: 'React Native',
+    logo: 'perrubi'
+  },
+  {
+    number: '02',
+    title: 'Porkemon',
+    description: 'Juego 3D inspirado en Pokémon. Fue mi primera experiencia desarrollando un videojuego.',
+    role: 'Developer',
+    year: '2025',
+    tools: 'Unity',
+    logo: 'porkemon'
+  },
+  {
+    number: '03',
+    title: 'PCity',
+    description: 'Web para comparar estadísticas de componentes de PC y ayudar a elegir antes de comprar.',
+    role: 'Back',
+    year: '2024',
+    tools: 'JavaScript',
+    logo: 'pcity'
+  }
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1e1e1e" />
+    <meta name="description" content="Portfolio personal de Bautista Gómez Brandán. Formación, proyectos e intereses." />
+    <title>Bautista Gómez Brandán — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&family=Press+Start+2P&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#inicio">Bautista Gómez Brandán</a>
+        <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-navigation">
+          <span></span><span></span>
+        </button>
+        <nav class="main-navigation" id="main-navigation" aria-label="Navegación principal">
+          <a href="#formacion">Formación</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#sobre-mi">Sobre mí</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <div class="hero-art blueprint" aria-hidden="true">
+          <span class="hero-diagonal"></span>
+        </div>
+        <div class="hero-inner page-container">
+          <p class="eyebrow hero-eyebrow">PORTFOLIO PERSONAL</p>
+          <h1 id="hero-title">Bautista<br />Gómez Brandán.</h1>
+          <p class="hero-subtitle">Estudiante de Mecánica, con interés en los videojuegos y la tecnología.</p>
+          <a class="cta-button" href="#proyectos">Explorar proyectos <span aria-hidden="true">↗</span></a>
+          <div class="hero-flex-gap" aria-hidden="true"></div>
+          <p class="scroll-note">↓ &nbsp;DESLIZÁ PARA EXPLORAR</p>
+        </div>
+      </section>
+
+      <section class="education section-mahogany" id="formacion" aria-labelledby="education-title">
+        <div class="education-art technical-lines" aria-hidden="true"></div>
+        <div class="education-layout page-container">
+          <div class="education-intro">
+            <p class="eyebrow">01 &nbsp;/&nbsp; PERFIL Y FORMACIÓN</p>
+            <h2 id="education-title">Una base técnica,<br />una mirada en<br />construcción.</h2>
+            <p class="section-lead">Aprender, experimentar y entender cómo las ideas pueden convertirse en soluciones.</p>
+          </div>
+          <div class="education-details">
+            <div class="education-copy">
+              <p>Actualmente estudio en el colegio secundario ORT, donde estoy desarrollando una formación técnica que me acerca a la tecnología, el diseño y la resolución de problemas.</p>
+              <p>Además, estoy anotado en la carrera de Ingeniería Mecánica en la Universidad de Buenos Aires (UBA), un camino que refleja mi interés por comprender cómo funcionan los sistemas y transformar ideas en soluciones concretas.</p>
+            </div>
+            <div class="education-list">
+              <article class="education-item">
+                <p class="eyebrow">FORMACIÓN SECUNDARIA</p>
+                <h3>Colegio secundario ORT: Especialidad, TIC</h3>
+                <p>Formación técnica y aprendizaje aplicado.</p>
+              </article>
+              <article class="education-item">
+                <p class="eyebrow">PRÓXIMO CAMINO ACADÉMICO</p>
+                <h3>Ingeniería Mecánica · UBA</h3>
+                <p>Inscripto en la Universidad de Buenos Aires.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="projects section-charcoal" id="proyectos" aria-labelledby="projects-title">
+        <div class="projects-grid" aria-hidden="true"></div>
+        <div class="page-container projects-inner">
+          <div class="section-heading projects-heading">
+            <div>
+              <p class="eyebrow">02 &nbsp;/&nbsp; TRABAJOS Y EXPLORACIONES</p>
+              <h2 id="projects-title">Proyectos</h2>
+            </div>
+            <p class="heading-copy">Estos son los proyectos que realizé a lo largo de mi paso por el secundario.</p>
+          </div>
+          <div class="project-cards">
+            {projects.map((project) => (
+              <article class="project-card">
+                <p class="project-number">PROYECTO {project.number}</p>
+                <div class={`project-image project-image-${project.logo}`}>
+                  {project.logo === 'perrubi' && <img src="/images/perrubi-logo.png" alt="Logo de Perrubi" />}
+                  {project.logo === 'porkemon' && <span class="porkemon-wordmark">PORKEMON</span>}
+                  {project.logo === 'pcity' && <img class="pcity-logo" src="/images/pcity-logo.png" alt="Logo de PCity" />}
+                </div>
+                <h3>{project.title}</h3>
+                <p class="project-description">{project.description}</p>
+                <div class="project-divider"></div>
+                <div class="project-meta">
+                  <div><span>ROL</span><strong>{project.role}</strong></div>
+                  <div><span>AÑO</span><strong>{project.year}</strong></div>
+                  <div><span>HERRAMIENTAS</span><strong>{project.tools}</strong></div>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div class="project-corner project-corner-left" aria-hidden="true"></div>
+          <div class="project-corner project-corner-right" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="about section-mahogany" id="sobre-mi" aria-labelledby="about-title">
+        <div class="about-grid" aria-hidden="true"></div>
+        <div class="page-container about-inner">
+          <div class="section-heading about-heading">
+            <div>
+              <p class="eyebrow">03 &nbsp;/&nbsp; APTITUDES Y HABILIDADES</p>
+              <h2 id="about-title">Sobre mí</h2>
+            </div>
+            <p class="heading-copy">Algunas caracteristicas mías que creo que pueden ayudarte a conocerme mejor.</p>
+          </div>
+          <div class="skill-cards">
+            <article class="skill-card">
+              <h3>Intereses</h3>
+              <div class="skill-divider"></div>
+              {interests.map((item, index) => (
+                <div class="skill-row"><span>{String(index + 1).padStart(2, '0')}</span><p>{item}</p></div>
+              ))}
+            </article>
+            <article class="skill-card">
+              <h3>Objetivos</h3>
+              <div class="skill-divider"></div>
+              {goals.map((item, index) => (
+                <div class="skill-row"><span>{String(index + 1).padStart(2, '0')}</span><p>{item}</p></div>
+              ))}
+            </article>
+            <article class="skill-card skill-card-traits">
+              <h3>Carácter</h3>
+              <p class="skill-description">Habilidades que aporto al trabajo en equipo y al aprendizaje.</p>
+              <div class="skill-divider"></div>
+              {traits.map((item, index) => (
+                <div class="skill-row"><span>{String(index + 1).padStart(2, '0')}</span><p>{item}</p></div>
+              ))}
+            </article>
+          </div>
+          <div class="about-corner" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <footer class="contact section-olive" id="contacto" aria-labelledby="contact-title">
+        <div class="contact-art technical-lines" aria-hidden="true"></div>
+        <div class="page-container contact-inner">
+          <div class="contact-intro">
+            <p class="eyebrow">04 &nbsp;/&nbsp; CONTACTO</p>
+            <h2 id="contact-title">Hablemos</h2>
+            <p>Para conversar sobre proyectos, ideas o futuras colaboraciones, podés escribirme por estos medios.</p>
+          </div>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:bautigb.2009@gmail.com">
+              <span>EMAIL</span>
+              <strong>bautigb.2009@gmail.com</strong>
+            </a>
+            <a class="contact-link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
+              <span>LINKEDIN</span>
+              <strong>Bautista Gómez Brandán</strong>
+            </a>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      const toggle = document.querySelector('.menu-toggle');
+      const navigation = document.querySelector('.main-navigation');
+      const navigationLinks = document.querySelectorAll('.main-navigation a');
+
+      toggle?.addEventListener('click', () => {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Abrir menú' : 'Cerrar menú');
+        navigation?.classList.toggle('is-open', !isOpen);
+      });
+
+      navigationLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          toggle?.setAttribute('aria-expanded', 'false');
+          toggle?.setAttribute('aria-label', 'Abrir menú');
+          navigation?.classList.remove('is-open');
+        });
+      });
+    </script>
+  </body>
+</html>
