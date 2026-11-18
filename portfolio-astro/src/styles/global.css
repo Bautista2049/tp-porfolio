@@ -333,9 +333,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .project-meta div { display: flex; flex-direction: column; gap: 4px; }
 .project-meta span { color: var(--accent-sand); font: 500 8px/1.2 'IBM Plex Mono', monospace; letter-spacing: .6px; }
 .project-meta strong { color: var(--text-bone); font: 500 11px/1.25 'IBM Plex Mono', monospace; white-space: nowrap; }
-.project-corner { position: absolute; width: 80px; height: 80px; pointer-events: none; border-color: rgba(184,170,150,.17); }
-.project-corner-left { left: 0; top: 0; border-left: 1px solid; border-top: 1px solid; }
-.project-corner-right { right: 0; bottom: 0; border-right: 1px solid; border-bottom: 1px solid; }
+.project-corner { position: absolute; width: 80px; height: 80px; pointer-events: none; border-color: #B8AA96; }
+.project-corner-left { left: 40px; top: 28px; border-left: 1px solid; border-top: 1px solid; }
+.project-corner-right { right: 42px; bottom: 34px; border-right: 1px solid; border-bottom: 1px solid; }
 
 .about {
   height: 680px;
@@ -434,11 +434,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .education-intro h2 { font-size: clamp(36px, 4vw, 48px); }
   .education-details { min-width: 0; }
   .education-copy { font-size: 16px; }
-  .project-cards { gap: 18px; }
-  .project-card { width: calc((100% - 36px) / 3); padding: 20px; }
+  .project-cards { gap: 28px; }
+  .project-card { width: calc((100% - 56px) / 3); padding: 24px; }
   .project-image, .project-description { width: 100%; }
-  .project-meta { left: 19px; right: 19px; grid-template-columns: minmax(60px, 1fr) 50px minmax(88px, 1.3fr); column-gap: 10px; }
-  .project-divider { left: 19px; width: calc(100% - 38px); }
+  .project-meta { left: 23px; right: 23px; grid-template-columns: minmax(60px, 1fr) 50px minmax(88px, 1.3fr); column-gap: 10px; }
+  .project-divider { left: 23px; width: calc(100% - 46px); }
   .skill-cards { gap: 24px; }
   .skill-card { padding-inline: 20px; }
 }
